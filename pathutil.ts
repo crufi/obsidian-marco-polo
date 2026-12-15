@@ -51,6 +51,15 @@ export function clearStatCache(): void {
 	statCache.clear();
 }
 
+// Fire the repaint listeners directly, without a stat answer having changed.
+// loadShellEnv() uses this after re-sourcing the environment: the caches are
+// cleared but no background stat runs on their own, so already-open views would
+// otherwise keep their stale decorations until the next edit re-triggers
+// analysis. Firing here makes loaded notes re-decorate against the new env map.
+export function notifyRerender(): void {
+	for (const fn of statListeners) fn();
+}
+
 function scheduleStat(expanded: string): void {
 	if (pendingStats.has(expanded)) return;
 	pendingStats.add(expanded);

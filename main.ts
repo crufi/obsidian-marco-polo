@@ -31,6 +31,7 @@ import {
 	completePath,
 	expandPath,
 	looksLikePath,
+	notifyRerender,
 	onStatResolved,
 	runCommandTemplate,
 	setEnvMap,
@@ -168,6 +169,8 @@ export default class MarcoPoloPlugin extends Plugin {
 		}
 		specCache.clear(); // re-validate spans against the new env
 		clearStatCache(); // expansions changed; drop cached existence answers
+		notifyRerender(); // repaint open editors now; the cleared caches alone
+		// would leave loaded notes stale until the next edit re-ran analysis.
 	}
 
 	// open a directory, or reveal/open a file. `override` comes from a #open
